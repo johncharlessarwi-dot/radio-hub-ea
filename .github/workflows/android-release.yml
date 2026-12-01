@@ -22,7 +22,7 @@ jobs:
       APK_KEY_PASSWORD: ${{ secrets.APK_KEY_PASSWORD }}
       APK_KEY_ALIAS: ${{ secrets.APK_KEY_ALIAS }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate release configuration
         shell: bash
         run: |
