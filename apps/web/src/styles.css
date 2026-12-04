@@ -50,3 +50,7 @@ img{max-width:100%;height:auto}
 
 /* Input feedback and disabled controls */
 :where(input,select)::placeholder{color:#95a5c5;opacity:1}:where(button:disabled){opacity:.55;cursor:not-allowed}.icon-control:active,.text-control:active{transform:translateY(1px)}
+
+/* Typography hierarchy and content wrapping */
+:where(h1,h2,h3){text-wrap:balance}:where(p,li){text-wrap:pretty}.hero-copy,.content{min-width:0}
+
