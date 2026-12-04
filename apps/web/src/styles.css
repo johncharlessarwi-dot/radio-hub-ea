@@ -40,3 +40,10 @@
   .player-bar { bottom: calc(60px + max(12px, env(safe-area-inset-bottom))); }
   .content { padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
 }
+
+/* Radio player accessibility and responsive layout */
+:where(a,button,input,select,[role="button"]):focus-visible{outline:3px solid #00d5ff;outline-offset:3px}
+.icon-control,.text-control{min-width:44px;min-height:44px}
+img{max-width:100%;height:auto}
+@media(max-width:680px){.topbar{padding:16px;gap:12px;flex-wrap:wrap}.top-actions{width:100%;flex-wrap:wrap}.content{padding-inline:16px}.hero{min-height:0;padding:28px 22px;flex-direction:column;align-items:flex-start;gap:20px}.hero-stats{flex-wrap:wrap;gap:14px}.player,.player-bar{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
