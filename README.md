@@ -10,6 +10,8 @@
 
 # REDIO HUB EA 📻
 
+[![Proprietary License](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
+
 **Sauti na Matangazo ya Afrika Mashariki, Popote Ulipo.**
 
 Open-source, Swahili-first foundation for an East African live-radio directory, website, PWA, and Android app. **Under active construction: no verified streams or signed APK releases are available yet.**
