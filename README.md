@@ -10,7 +10,7 @@
 
 # REDIO HUB EA 📻
 
-[![Proprietary License](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Sauti na Matangazo ya Afrika Mashariki, Popote Ulipo.**
 
