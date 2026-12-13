@@ -20,6 +20,7 @@ export default function App() {
   const [country,setCountry]=useState("");
   const [city,setCity]=useState("");
   const [genre,setGenre]=useState("");
+  const [frequencyQuery,setFrequencyQuery]=useState("");
   const [tab,setTab]=useState<Tab>("radio");
   const [videoVersion,setVideoVersion]=useState(0);
   const [section,setSection]=useState<Section>("all");
@@ -63,10 +64,15 @@ export default function App() {
     if(country&&s.country!==country)return false;
     if(city&&s.city!==city)return false;
     if(genre&&!s.genre.includes(genre))return false;
+    if(frequencyQuery){
+      const wanted=frequencyQuery.replace(/\\s*mhz\\s*/i,"").replace(",",".").trim();
+      const actual=(s.frequency??"").replace(/\\s*mhz\\s*/i,"").replace(",",".").trim();
+      if(!actual||actual!==wanted)return false;
+    }
     if(section==="favourites"&&!favourites.includes(s.id))return false;
     if(section==="recent"&&!recent.includes(s.id))return false;
     return true;
-  }).sort((a,b)=>section==="recent"?recent.indexOf(a.id)-recent.indexOf(b.id):a.name.localeCompare(b.name)),[stations,query,country,city,genre,section,favourites,recent]);
+  }).sort((a,b)=>section==="recent"?recent.indexOf(a.id)-recent.indexOf(b.id):a.name.localeCompare(b.name)),[stations,query,country,city,genre,frequencyQuery,section,favourites,recent]);
 
   const listen=(station:Station)=>{
     if(!station.streamUrls.length)return;
@@ -96,7 +102,7 @@ export default function App() {
       {tab==="radio"?<>
         <div className="section-heading"><div><span className="eyebrow subheading">DISCOVER · EXPLORE</span><h2>{tr("all")}</h2></div><span className="station-count">{stations.length}</span></div>
         <label className="search"><Search size={20}/><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={tr("search")}/><span className="shortcut">⌕</span></label>
-        <div className="filters">
+        <label className="search frequency-search"><Radio size={20}/><input inputMode="decimal" type="search" value={frequencyQuery} onChange={e=>setFrequencyQuery(e.target.value.replace(/[^0-9.,\\s]/g,""))} placeholder={tr("frequencySearch")} aria-label={tr("frequencySearch")}/><span className="shortcut">MHz</span></label>\n        <p className="frequency-hint">{tr("frequencyHint")}</p>\n        <div className="filters">
           <select aria-label={tr("country")} value={country} onChange={e=>{setCountry(e.target.value);setCity("");}}><option value="">{tr("country")}</option>{countries.map(value=><option key={value} value={value}>{value}</option>)}</select>
           <select aria-label={tr("city")} value={city} onChange={e=>setCity(e.target.value)}><option value="">{tr("city")}</option>{cities.map(value=><option key={value} value={value}>{value}</option>)}</select>
           <select aria-label={tr("genre")} value={genre} onChange={e=>setGenre(e.target.value)}><option value="">{tr("genre")}</option>{genres.map(value=><option key={value} value={value}>{value}</option>)}</select>
