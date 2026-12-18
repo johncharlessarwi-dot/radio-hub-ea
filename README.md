@@ -36,7 +36,7 @@ npm run test
 npm run build
 ```
 
-## Data / Vituo
+## Dual FM + Internet Radio / FM na Intaneti\n\nThe tuner roadmap supports both Internet Radio and over-the-air FM where compatible Android receiver hardware and vendor support exist. The web/PWA frequency field searches station metadata; it does not access an FM chip. Direct FM reception is not universally available through Android or browser APIs. See [Dual Tuner Requirements](docs/DUAL_TUNER.md). The current station seed data still has no verified frequencies or approved streams, so live playback is not yet release-ready.\n\n## Data / Vituo
 
 Ten Tanzanian stations are seeded as **unverified metadata**, without guessed frequencies, logos, or stream links. The public API intentionally hides stations without an approved healthy stream. See [docs/CRAWLER.md](docs/CRAWLER.md).
 
