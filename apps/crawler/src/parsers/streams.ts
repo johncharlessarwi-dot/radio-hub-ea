@@ -1,9 +1,17 @@
-import * as cheerio from "cheerio";
+import { parse } from "parse5";
 
 const EXTS = /\.(?:m3u8?|pls)(?:[?#]|$)/i;
 const STREAM = /(?:\/stream(?:\/|[?#]|$)|\/listen(?:\/|[?#]|$)|\/live(?:\/|[?#]|$))/i;
 const MEDIA = /\.(?:mp3|aac|ogg|opus)(?:[?#]|$)/i;
 const MAX_PLAYLIST_LINES = 300;
+
+interface HtmlNode {
+  tagName?: string;
+  attrs?: Array<{ name: string; value: string }>;
+  childNodes?: HtmlNode[];
+  parentNode?: HtmlNode | null;
+}
+
 export function safePublicHttpUrl(raw: string, base?: string): string | null {
   try {
     if (raw.length > 2048 || /[\u0000-\u001f\u007f]/.test(raw)) return null;
@@ -36,35 +44,54 @@ export function safePublicHttpUrl(raw: string, base?: string): string | null {
     if (/^\[64:ff9b:/i.test(url.hostname)) return null;
     url.hash = "";
     if (url.port && !["80","443","8000","8001","8080","8443","8888"].includes(url.port)) return null;
-    url.hash = "";
     return url.href;
   } catch { return null; }
 }
+
 function unique(urls: Array<string | null>): string[] {
   return [...new Set(urls.filter((url): url is string => Boolean(url)))];
 }
+
+function isInsideTag(node: HtmlNode, tagName: string): boolean {
+  let parent = node.parentNode;
+  while (parent) {
+    if (parent.tagName?.toLowerCase() === tagName) return true;
+    parent = parent.parentNode;
+  }
+  return false;
+}
+
 export function parsePublicStreams(html: string, pageUrl: string): string[] {
-  if(html.length>524288)return [];
-  const $ = cheerio.load(html);
+  if (html.length > 524288) return [];
+  const document = parse(html) as unknown as HtmlNode;
   const found: Array<string | null> = [];
-  $("audio[src], audio source[src], video source[src], a[href], link[href]").each((_, el) => {
-    const attr = $(el).attr("src") ?? $(el).attr("href");
-    if (!attr) return;
-    if (el.tagName.toLowerCase() === "source" && $(el).closest("video").length > 0) return;
-    const candidate = safePublicHttpUrl(attr, pageUrl);
-    const isMediaTag = ["audio", "source"].includes(el.tagName.toLowerCase());
-    if (candidate && (isMediaTag || EXTS.test(candidate) || MEDIA.test(candidate) || STREAM.test(candidate))) found.push(candidate);
-  });
+
+  const visit = (node: HtmlNode): void => {
+    const tag = node.tagName?.toLowerCase();
+    if (tag === "audio" || tag === "a" || tag === "link" || (tag === "source" && isInsideTag(node, "audio") && !isInsideTag(node, "video"))) {
+      const attribute = tag === "audio" || tag === "source" ? "src" : "href";
+      const raw = node.attrs?.find(attr => attr.name === attribute)?.value;
+      if (raw) {
+        const candidate = safePublicHttpUrl(raw, pageUrl);
+        const isMediaTag = tag === "audio" || tag === "source";
+        if (candidate && (isMediaTag || EXTS.test(candidate) || MEDIA.test(candidate) || STREAM.test(candidate))) found.push(candidate);
+      }
+    }
+    for (const child of node.childNodes ?? []) visit(child);
+  };
+  visit(document);
+
   // Extract URLs from public player configuration and inline markup; no JS execution.
   const textUrls = html.match(/https?:\/\/[^\s"'<>\\]+/gi) ?? [];
   for (const raw of textUrls.slice(0, 500)) {
     const candidate = safePublicHttpUrl(raw.replace(/&amp;/g, "&"));
     if (candidate && (EXTS.test(candidate) || MEDIA.test(candidate) || STREAM.test(candidate))) found.push(candidate);
   }
-  return unique(found).slice(0,100);
+  return unique(found).slice(0, 100);
 }
+
 export function parsePlaylist(content: string, playlistUrl: string): string[] {
-  if(content.length>131072)return [];
+  if (content.length > 131072) return [];
   const lines = content.split(/\r?\n/).slice(0, MAX_PLAYLIST_LINES);
   const isPls = /\[playlist\]/i.test(content.slice(0, 200));
   const candidates = lines.flatMap(line => {
@@ -74,5 +101,5 @@ export function parsePlaylist(content: string, playlistUrl: string): string[] {
     if (!value) return [];
     return [safePublicHttpUrl(value, playlistUrl)];
   });
-  return unique(candidates).slice(0,100);
+  return unique(candidates).slice(0, 100);
 }

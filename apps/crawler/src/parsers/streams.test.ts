@@ -10,6 +10,17 @@ describe("public stream discovery", () => {
       "https://radio.example/listen",
     ]);
   });
+  it("decodes HTML entities in stream attributes", () => {
+    expect(parsePublicStreams('<audio src="/live.mp3?token=a&amp;format=b"></audio>', "https://radio.example/")).toEqual([
+      "https://radio.example/live.mp3?token=a&format=b",
+    ]);
+  });
+  it("recovers links from malformed public HTML", () => {
+    expect(parsePublicStreams('<a href="/listen"><span>Listen<a href="/stream">Stream', "https://radio.example/")).toEqual([
+      "https://radio.example/listen",
+      "https://radio.example/stream",
+    ]);
+  });
   it("parses M3U and PLS playlists", () => {
     expect(parsePlaylist("#EXTM3U\n#EXTINF:-1,Station\nhttps://streams.example/live.mp3","https://radio.example/list.m3u")).toEqual(["https://streams.example/live.mp3"]);
     expect(parsePlaylist("[playlist]\nFile1=https://streams.example/live\nTitle1=Radio\n","https://radio.example/list.pls")).toEqual(["https://streams.example/live"]);
