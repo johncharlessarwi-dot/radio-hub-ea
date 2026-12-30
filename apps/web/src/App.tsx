@@ -89,7 +89,7 @@ export default function App() {
   };
   return <div className="app-shell">
     <header className="topbar">
-      <div className="brand"><span className="brand-icon"><Radio size={23}/></span><div><strong>REDIO HUB <em>EA</em></strong><small>{tr("tagline")}</small></div></div>
+      <div className="brand"><span className="brand-icon christmas-brand"><Radio size={23}/><span aria-hidden="true" className="christmas-hat">🎅</span></span><div><strong>REDIO HUB <em>EA</em></strong><small>{tr("tagline")}</small></div></div>
       <div className="top-actions"><InstallApp language={language}/>
         <button className="text-control" onClick={()=>setLanguage(l=>l==="sw"?"en":"sw")} aria-label="Language"><Globe2 size={17}/>{language==="sw"?"EN":"SW"}</button>
         <button className="icon-control" onClick={()=>setTheme(v=>v==="dark"?"light":"dark")} aria-label={theme==="dark"?tr("light"):tr("dark")}>{theme==="dark"?<Sun size={19}/>:<Moon size={19}/>}</button>
@@ -151,3 +151,7 @@ export default function App() {
     </nav>
   </div>;
 }
+
+
+/* Seasonal hat stays anchored to the existing brand symbol. */
+.christmas-brand{position:relative}.christmas-hat{position:absolute;top:-14px;right:-13px;font-size:16px;line-height:1;transform:rotate(12deg);filter:drop-shadow(0 1px 1px #0008);pointer-events:none}
