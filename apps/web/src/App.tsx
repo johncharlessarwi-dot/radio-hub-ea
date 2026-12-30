@@ -152,6 +152,3 @@ export default function App() {
   </div>;
 }
 
-
-/* Seasonal hat stays anchored to the existing brand symbol. */
-.christmas-brand{position:relative}.christmas-hat{position:absolute;top:-14px;right:-13px;font-size:16px;line-height:1;transform:rotate(12deg);filter:drop-shadow(0 1px 1px #0008);pointer-events:none}
