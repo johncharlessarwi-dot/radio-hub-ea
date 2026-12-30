@@ -54,3 +54,9 @@ img{max-width:100%;height:auto}
 /* Typography hierarchy and content wrapping */
 :where(h1,h2,h3){text-wrap:balance}:where(p,li){text-wrap:pretty}.hero-copy,.content{min-width:0}
 
+
+/* Christmas hat overlay on the actual app brand icon */
+.brand-icon.christmas-brand{position:relative;overflow:visible}
+.christmas-hat{position:absolute;z-index:2;top:-11px;right:-7px;width:23px;height:19px;pointer-events:none;transform:rotate(17deg)}
+.christmas-hat::before{content:"";position:absolute;left:4px;top:0;width:17px;height:14px;background:linear-gradient(145deg,#ff4b4b,#c9152b);clip-path:polygon(0 100%,20% 34%,58% 0,100% 100%);filter:drop-shadow(0 1px 1px #0008)}
+.christmas-hat::after{content:"";position:absolute;left:1px;bottom:1px;width:21px;height:5px;border-radius:5px;background:#fff;box-shadow:17px -12px 0 -1px #fff}

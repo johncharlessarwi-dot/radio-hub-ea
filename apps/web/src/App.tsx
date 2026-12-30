@@ -89,7 +89,7 @@ export default function App() {
   };
   return <div className="app-shell">
     <header className="topbar">
-      <div className="brand"><span className="brand-icon christmas-brand"><Radio size={23}/><span aria-hidden="true" className="christmas-hat">🎅</span></span><div><strong>REDIO HUB <em>EA</em></strong><small>{tr("tagline")}</small></div></div>
+      <div className="brand"><span className="brand-icon christmas-brand"><Radio size={23}/><span aria-hidden="true" className="christmas-hat"/></span><div><strong>REDIO HUB <em>EA</em></strong><small>{tr("tagline")}</small></div></div>
       <div className="top-actions"><InstallApp language={language}/>
         <button className="text-control" onClick={()=>setLanguage(l=>l==="sw"?"en":"sw")} aria-label="Language"><Globe2 size={17}/>{language==="sw"?"EN":"SW"}</button>
         <button className="icon-control" onClick={()=>setTheme(v=>v==="dark"?"light":"dark")} aria-label={theme==="dark"?tr("light"):tr("dark")}>{theme==="dark"?<Sun size={19}/>:<Moon size={19}/>}</button>
