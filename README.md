@@ -68,3 +68,13 @@ The Android target now contains an AndroidX Media3 `MediaSessionService` impleme
 **Verification still required:** Android Gradle compilation, actual device background and Bluetooth control behaviour, synchronization of in-app state when notification controls are used, CI green status, signed APK, and legally verified live streams. No APK has been published as a result of these changes.
 
 Read [Android build and testing](docs/ANDROID_BUILD.md) before making a release.
+
+---
+
+## 🎉 Welcome 2027
+
+<p align="center">
+  <img src="https://cdn.pixabay.com/animation/2026/12/04/01/50/01-50-50-768_512.gif" alt="Animated Happy New Year 2027 celebration" width="280" />
+</p>
+
+<p align="center"><sub>2027 New Year animation by <a href="https://pixabay.com/gifs/new-year-happy-new-year-festivity-29499/">MissKaLem on Pixabay</a> · Pixabay Content License</sub></p>
