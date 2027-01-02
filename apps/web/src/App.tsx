@@ -119,7 +119,7 @@ export default function App() {
          displayed.length===0?<div className="empty-state"><Radio size={39}/><p>{tr("none")}</p></div>:
          <div className="station-grid">{displayed.map(s=><StationCard key={s.id} station={s} selected={player.station?.id===s.id} playing={player.status==="playing"} favourite={favourites.includes(s.id)} tr={tr} onListen={listen} onToggle={id=>setFavourites(ids=>toggleId(ids,id))}/>)}</div>}
       </>:<VideoTab key={videoVersion} apiBase={API} tr={tr} onVideoStart={player.pause}/>}
-      <footer>© REDIO HUB EA · {tr("footer")}</footer>
+      <footer>Happy New Year 2027 · © 2027 REDIO HUB EA · {tr("footer")}</footer>
     </main>
     {player.station&&<div className={"player-bar"+(player.expanded?" expanded":"")} role="region" aria-label="Radio player">
       <div className="player-main">
